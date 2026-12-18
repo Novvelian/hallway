@@ -6,8 +6,8 @@
     --muted: #8e8e8e;
     --border: #e6e6e6;
     --accent: #ff3b5c;
-    --school: #6c3ce1;
-    --school-2: #ffb800;
+    --school: #3c58e1;
+    --school-2: #f7f7f7;
 }
 
 * {
@@ -174,4 +174,46 @@ button {
     padding: 10px 0;
     background: var(--card);
     border-top: 1px solid var(--border);
+}
+
+button:hover {
+    opacity: 0.6;
+}
+
+.like-btn.liked {
+    color: var(--accent);
+    animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+    100% { transform: scale(1); }
+}
+
+.img-wrap {
+    position: relative;
+    user-select: none;
+}
+
+.big-heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale (0);
+    font-size: 110px;
+    color: white;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+}
+
+.big-heart.show {
+    animation: big-pop 0.8s ease;
+}
+
+@keyframes big-pop {
+    0% { transform: translate (-50%, -50%) scale(0); }
+    30% { transform: translate(-50%, -50%) scale(1.2); }
+    70% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
 }
